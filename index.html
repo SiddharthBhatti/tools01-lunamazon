@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>German Fake Person Generator</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .flag {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .person-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            width: 30px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #333;
+            min-width: 80px;
+            text-align: left;
+        }
+
+        .value {
+            color: #555;
+            flex: 1;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            background: #f1f3f4;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .value {
+                margin-left: 0;
+                margin-top: 5px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="flag">🇩🇪</div>
+            <h1>German Fake Person Generator</h1>
+            <p class="subtitle">Generate authentic German person details for testing purposes</p>
+        </div>
+
+        <div class="person-card" id="personCard">
+            <div class="detail-row">
+                <span class="icon">👤</span>
+                <span class="label">Name:</span>
+                <span class="value" id="name">Click generate to create details</span>
+            </div>
+            <div class="detail-row">
+                <span class="icon">🔑</span>
+                <span class="label">Password:</span>
+                <span class="value" id="password">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="icon">💳</span>
+                <span class="label">IBAN:</span>
+                <span class="value" id="iban">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="icon">📍</span>
+                <span class="label">Address:</span>
+                <span class="value" id="address">-</span>
+            </div>
+        </div>
+
+        <button class="generate-btn" onclick="generatePerson()" id="generateBtn">
+            🎲 Generate New Person
+        </button>
+
+        <div class="footer">
+            <p>All data is completely fake and generated for testing purposes only.</p>
+            <p>Refresh the page or click the button to generate new details.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
